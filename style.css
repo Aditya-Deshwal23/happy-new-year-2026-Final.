@@ -1,0 +1,121 @@
+/* =========================
+   GLOBAL VARIABLES
+========================= */
+:root {
+  --bg1: #0f2027;
+  --bg2: #203a43;
+  --bg3: #2c5364;
+  --accent1: #ffecd2;
+  --accent2: #fcb69f;
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+/* =========================
+   TAP OVERLAY
+========================= */
+.tap-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg1), var(--bg3));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  animation: fadeIn 1.6s ease;
+}
+
+.tap-text {
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  animation: pulse 2s infinite;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+.card {
+  text-align: center;
+  max-width: 90%;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all 1.4s ease;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.message {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.signature {
+  margin-top: 26px;
+  font-size: 0.95rem;
+  opacity: 0.6;
+  letter-spacing: 0.4px;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+.confetti {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: hsl(var(--hue), 90%, 65%);
+  animation: fall 3.5s linear infinite;
+  opacity: 0.9;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
